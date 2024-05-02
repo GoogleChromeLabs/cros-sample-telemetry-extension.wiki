@@ -145,7 +145,7 @@ $ npm run build_pwa
 You should see the folder `diagnostics-app/dist/diagnostics-app`, which contains all the resources to be served in your web app.
 
 
-2. Deploy the extension build files to DUT
+2. Deploy the app files to DUT
 ```bash
 $ scp -r diagnostics-app/dist/diagnostics-app  $DUT:/home/chronos/user/Downloads
 # Make sure the file is visible
