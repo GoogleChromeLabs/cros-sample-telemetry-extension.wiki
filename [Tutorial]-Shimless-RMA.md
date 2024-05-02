@@ -3,7 +3,7 @@
 1. Clone the repo here: https://github.com/GoogleChromeLabs/cros-sample-telemetry-extension
 2. Put the device must be in developer mode, follow instructions [here](https://chromium.googlesource.com/chromiumos/docs/+/master/developer_mode.md)
 
-# Set Up Shimless RMA Mode
+# Set up Shimless RMA Mode
 
 1. Run the following script to enter RMA Mode
 ```bash
@@ -44,10 +44,91 @@ $ stop cros_healthd
 $ start cros_healthd 
 ```
 
-3. run `restart ui` for the change to take effect
+# Build and Install the Extension
+
+1. Enter the `diagnostics-extension` subdirectory:
+```bash
+cd diagnostics-extension
+```
+
+2. Modify `permission` and `externally_connectable` attribute of `public/manifest.json` to match the IWA ID. Alternatively, you can copy paste the below file content:
+```bash
+$ vim public/manifest.json
+
+{
+  "name": "Chrome OS Diagnostics Companion Extension",
+  "version": "1.9.0",
+  "description": "The companion extension for the ChromeOS Diagnostics App.",
+  "manifest_version": 3,
+  "chromeos_system_extension": {},
+  "icons": {
+    "16": "images/favicon-16x16.png",
+    "32": "images/favicon-32x32.png",
+    "48": "images/favicon-48x48.png",
+    "128": "images/favicon-120x120.png",
+    "192": "images/favicon-192x192.png"
+  },
+  "permissions": [
+    "os.telemetry",
+    "os.attached_device_info",
+    "os.diagnostics",
+    "os.events",
+    "os.telemetry.serial_number",
+    "os.telemetry.network_info"
+  ],
+  "background": {
+    "service_worker": "sw.js"
+  },
+  "externally_connectable": {
+    "matches": [
+      "isolated-app://pt2jysa7yu326m2cbu5mce4rrajvguagronrsqwn5dhbaris6eaaaaic/*"
+    ]
+  }
+}
+```
+
+3. Build the extension files:
+```bash
+$ npm ci
+$ npm run build
+```
+
+4. Package the extension into `.crx` format:
+```bash
+$ /usr/bin/google-chrome --pack-extension=./build --pack-extension-key=private_key.pem
+```
+
+5. Deploy the extension fiile to the DUT:
+```bash
+$ scp cros-sample-telemetry-extension/diagnostics-extension/build.crx $DUT://mnt/stateful_partition/unencrypted/rma-data/diagnostics_app.crx
+$ chmod 777 /mnt/stateful_partition/unencrypted/rma-data/diagnostics_app.crx
+```
+
+# Build and Install the App
+
+
+1. Build app by running the following commands:
+```bash
+$ cd diagnostics-app
+$ npm ci
+$ npm run build_iwa
+```
+You should see the file `sample-iwa.swbn` at `cros-sample-telemetry-extension/diagnostics-app/dist/iwa`.
+
+
+2. Deploy the app files to DUT
+```bash
+$ scp cros-sample-telemetry-extension/diagnostics-app/dist/iwa/sample-iwa.swbn $DUT://mnt/stateful_partition/unencrypted/rma-data/diagnostics_app.swbn
+$ chmod 777 /mnt/stateful_partition/unencrypted/rma-data/diagnostics_app.swbn
+```
+
+# Install and run the Diagnostics App
+
+1. Enter shimless RMA page by restarting UI:
 ```bash
 $ restart ui
 ```
 
-3. Build the extension component
+2. Open the diagnostics app by pressing `alt + shift + D`
 
+3. Review and accept permissions to see the app window.
