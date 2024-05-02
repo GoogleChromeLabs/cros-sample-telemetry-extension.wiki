@@ -44,7 +44,7 @@ $ stop cros_healthd
 $ start cros_healthd 
 ```
 
-# Build and Install the Extension
+# Build and Deploy the Extension
 
 1. Enter the `diagnostics-extension` subdirectory:
 ```bash
@@ -104,7 +104,7 @@ $ scp cros-sample-telemetry-extension/diagnostics-extension/build.crx $DUT://mnt
 $ chmod 777 /mnt/stateful_partition/unencrypted/rma-data/diagnostics_app.crx
 ```
 
-# Build and Install the App
+# Build and Deploy the App
 
 
 1. Build app by running the following commands:
