@@ -12,7 +12,7 @@ Only newer chrome version supports certain APIs. Verify you are on the newest Ch
 
 ## Incorrect file permission
 
-Ensure that files can be viewed by the `chronos` user. Incorrect file permission may lead to errors such as:
+Ensure that files are set to `r+x` by the `chronos` user. Incorrect file permission may lead to errors such as:
 - Not seeing the files in the file app
 - CRX Header Invalid log
 
@@ -23,6 +23,6 @@ You should make sure the the origins in these three places are equivalent:
 2. Actual URL of the PWA or IWA
 3. Allowlisted URL in Chrome
 
-For PWA, you should override 3. with the OS flag `--telemetry-extension-pwa-origin-override-for-testing=$ORIGIN`.
+For PWA, you should override 3. with the OS flag `--telemetry-extension-pwa-origin-override-for-testing=$ORIGIN`. Note that you must be using HTTPS set up with your allowlisted authority.
 
 For IWA, the app built by running `npm run build_iwa` should automatically be the correct origin.
