@@ -12,17 +12,17 @@ There are three distinct tutorials hosted in the wiki, corresponding to three di
 
 If you are developing an app for use by the average user, [[this|[Tutorial] Post‐Login]] is the tutorial you should be looking at. 
 
-The app hosts a standard webpage which can be downloaded as an app using PWA technology. It connects to the development extension ID of `gogonhoemckpdpadfnjnpgbjpbjnodgc`.
+Here the reference app is run as a standard webpage and is hosted by a webserver. It connects to the development extension ID of `gogonhoemckpdpadfnjnpgbjpbjnodgc`.
 
 ## Running in Shimless RMA ChromeOS Device
 
 If you are developing an app for use by RMA technicians during the Shimless RMA flow process, [[this|[Tutorial] Shimless RMA]] is the tutorial you should be looking at. 
 
-The app uses the IWA technology to create a downloadable packaged webpage. It connects to the development extension ID of `jmalcmbicpnakfkncbgbcmlmgpfkhdca`.
+Here the reference app is packaged as an [IWA](https://github.com/WICG/isolated-web-apps/blob/main/README.md) and is installed in Shimless RMA via USB. It connects to the development extension ID of `jmalcmbicpnakfkncbgbcmlmgpfkhdca`.
 
 ## Running on non-ChromeOS Device
 
-If you don't have access to a ChromeOS device, and would like to develop UI-only changes, [[this|[Tutorial] Non-ChromeOS]] is the tutorial you should be looking at. 
+If you don't have access to a ChromeOS device, and would like to develop UI-only changes, [[this|[Tutorial] Non ChromeOS]] is the tutorial you should be looking at. 
 
 The reference app project comes with fake data that may be served by the extension, thus never calling the Telemetry Extension API only available in Chrome OS. This is a last resort, and you should develop with a real chromebook as the fake data may be outdated.
 
