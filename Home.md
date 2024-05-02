@@ -24,5 +24,5 @@ Here the reference app is packaged as an [IWA](https://github.com/WICG/isolated-
 
 If you don't have access to a ChromeOS device, and would like to develop UI-only changes, [[this|[Tutorial] Non ChromeOS]] is the tutorial you should be looking at. 
 
-The reference app project comes with fake data that may be served by the extension, thus never calling the Telemetry Extension API only available in Chrome OS. This is a last resort, and you should develop with a real chromebook as the fake data may be outdated.
+The reference app project comes with fake data that may be served by the extension, thus never calling the Telemetry Extension API only available in Chrome OS. This is a last resort, and you should develop with a real chromebook whenever possible as the fake data may be outdated.
 
