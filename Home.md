@@ -20,7 +20,7 @@ If you are developing an app for use by RMA technicians during the Shimless RMA 
 
 Here the reference app is packaged as an [IWA](https://github.com/WICG/isolated-web-apps/blob/main/README.md) and is installed in Shimless RMA via USB. It connects to the development extension ID of `jmalcmbicpnakfkncbgbcmlmgpfkhdca`.
 
-## Running on non-ChromeOS Device
+## Local Development on a non-ChromeOS Device
 
 If you would like to develop UI-only changes locally on a non-ChromeOS machine, [[this|[Tutorial] Local Development]] is the tutorial you should be looking at. 
 
