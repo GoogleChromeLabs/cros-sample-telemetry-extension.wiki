@@ -4,7 +4,7 @@
 2. Put the device must be in developer mode, follow instructions [here](https://chromium.googlesource.com/chromiumos/docs/+/master/developer_mode.md)
 3. The device must be logged in to any account
 
-# Enable OS Flags
+# Set up Environment
 
 1. In your DUT, Append these line to the file `/etc/chrome_dev.conf`:
 
