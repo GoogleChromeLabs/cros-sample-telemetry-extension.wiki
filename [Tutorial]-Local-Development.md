@@ -22,9 +22,7 @@ $ vim public/manifest.json
   "manifest_version": 3,
   "icons": {},
   "permissions": [],
-  "background": {
-    "service_worker": "sw.js"
-  },
+  "background": {},
   "externally_connectable": {
     "matches": [
       "*://localhost/*",
