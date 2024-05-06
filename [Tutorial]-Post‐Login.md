@@ -79,7 +79,7 @@ You will get `CA.key`, `CA.pem`, `CA.srl`, `localhost.crt`, `localhost.csr`, `lo
 cd diagnostics-extension
 ```
 
-2. Modify `permission` and `externally_connectable` attribute of `public/manifest.json` to match the PWA URL. Alternatively, you can copy paste the below file content:
+2. Modify `permission` and `externally_connectable` attribute in `public/manifest.json` to match the PWA URL. Alternatively, you can copy paste the below file content:
 ```bash
 $ vim public/manifest.json
 
@@ -140,7 +140,7 @@ $ ssh $DUT chmod -R 777 /home/chronos/user/MyFiles/Downloads  # Make sure the fi
 
 You should now see an extension named `Chrome OS Diagnostics Companion Extension` in your `chrome://extensions` page with extension ID of `gogonhoemckpdpadfnjnpgbjpbjnodgc`
 
-# Build, Install and Serve the app
+# Build, Install and Serve the App
 
 1. Enter the `diagnostics-app` subdirectory in [cros-sample-telemetry-extension](https://github.com/GoogleChromeLabs/cros-sample-telemetry-extension) repo:
 ```bash
@@ -205,4 +205,4 @@ EOF
 $ python server.py
 ```
 
-5 Open `localhost:4443` on your browser
+5. Open `localhost:4443` on your browser and check the app
