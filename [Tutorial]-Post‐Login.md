@@ -76,7 +76,7 @@ You will get `CA.key`, `CA.pem`, `CA.srl`, `localhost.crt`, `localhost.csr`, `lo
 
 1. Enter the `diagnostics-extension` subdirectory in [cros-sample-telemetry-extension](https://github.com/GoogleChromeLabs/cros-sample-telemetry-extension) repo:
 ```bash
-cd diagnostics-extension
+$ cd diagnostics-extension
 ```
 
 2. Modify `permission` and `externally_connectable` attribute in `public/manifest.json` to match the PWA URL. Alternatively, you can copy paste the below file content:
@@ -144,10 +144,10 @@ You should now see an extension named `Chrome OS Diagnostics Companion Extension
 
 1. Enter the `diagnostics-app` subdirectory in [cros-sample-telemetry-extension](https://github.com/GoogleChromeLabs/cros-sample-telemetry-extension) repo:
 ```bash
-cd diagnostics-app
+$ cd diagnostics-app
 ```
 
-1. Build app by running the following commands:
+2. Build app by running the following commands:
 
 ```bash
 $ npm ci && npm run build_pwa
@@ -159,14 +159,14 @@ $ ls dist
 diagnostics-app  iwa  out-tsc
 ```
 
-2. Deploy the app files to DUT
+3. Deploy the app files to DUT
 ```bash
 $ export DUT="Your-DUT-hostname"
 $ scp -r dist/diagnostics-app $DUT:/home/chronos/user/MyFiles/Downloads
 $ ssh $DUT chmod -R 777 /home/chronos/user/MyFiles/Downloads  # Make sure the file is visible
 ```
 
-3. Create the python script for serving HTTPS
+4. Create the python script for serving HTTPS
 ```
 $ cd /home/chronos/user/MyFiles/Downloads
 $ cat > server.py << EOF
@@ -200,9 +200,9 @@ httpd.serve_forever()
 EOF
 ```
 
-4. Start running the server on DUT
+5. Start running the server on DUT
 ```bash
 $ python server.py
 ```
 
-5. Open `localhost:4443` on your browser and check the app
+6. Open `localhost:4443` on your browser and check the app
