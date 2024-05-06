@@ -5,9 +5,9 @@
 
 # Build and Install the Extension
 
-1. Enter the `diagnostics-extension` subdirectory:
+1. Enter the `diagnostics-extension` subdirectory in [cros-sample-telemetry-extension](https://github.com/GoogleChromeLabs/cros-sample-telemetry-extension) repo:
 ```bash
-cd diagnostics-extension
+$ cd diagnostics-extension
 ```
 
 2. Replace `public/manifest.json` with the below file content:
@@ -31,31 +31,36 @@ $ vim public/manifest.json
       "isolated-app://pt2jysa7yu326m2cbu5mce4rrajvguagronrsqwn5dhbaris6eaaaaic/*"
     ]
   }
-}```
+}
+```
 
 3. Build the extension files:
 ```bash
-$ npm ci
-$ npm run build
+$ npm ci && npm run build
 ```
 
 4. Install the unpacked extension
 
-    a. Open chrome://extensions page
+    a. Open `chrome://extensions` page
 
-    b. Open developer mode on top right
+    b. Toggle on developer mode on top right
 
-    c. Click “Load Unpacked”
+    c. Click `Load Unpacked`
 
-    d. Select build folder
+    d. Select `build` folder from `Downloads` and click `Open`
 
 You should now see an extension named `Chrome OS Diagnostics Companion Extension` in your `chrome://extensions` page with extension ID of `gogonhoemckpdpadfnjnpgbjpbjnodgc`
 
-# Build, Install and Serve the app
+# Build, Install and Serve the App
 
-1. Build app by running the following commands:
+1. Enter the `diagnostics-app` subdirectory in [cros-sample-telemetry-extension](https://github.com/GoogleChromeLabs/cros-sample-telemetry-extension) repo:
 ```bash
 $ cd diagnostics-app
+```
+
+2. Build app by running the following commands:
+
+```bash
 $ npm ci
 $ npm run start
 ```
