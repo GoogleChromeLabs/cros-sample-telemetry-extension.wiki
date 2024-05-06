@@ -153,7 +153,7 @@ cd diagnostics-app
 $ npm ci && npm run build_pwa
 ```
 
-You should see the folder `dist/diagnostics-app`, which contains all the resources to be served in your web app.
+You should see the folder `dist/diagnostics-app`, which contains all the resources to be served in your web app
 ```
 $ ls dist
 diagnostics-app  iwa  out-tsc
@@ -177,8 +177,9 @@ import os
 # Configuration (Update if needed)
 HOST_NAME = 'localhost'
 PORT_NUMBER = 4443
-WEB_DIRECTORY = '/home/chronos/user/MyFiles/Downloads/diagnostics-app'
-CA_DIRECTORY = '/home/chronos/user/MyFiles/Downloads/ca'
+DOWNLOADS_DIRECTORY = '/home/chronos/user/MyFiles/Downloads'
+WEB_DIRECTORY = DOWNLOADS_DIRECTORY + '/diagnostics-app'
+CA_DIRECTORY = DOWNLOADS_DIRECTORY + '/ca'
 
 # Change to the directory containing your certificates
 os.chdir(CA_DIRECTORY)
@@ -199,7 +200,9 @@ httpd.serve_forever()
 EOF
 ```
 
-4. Start running the server
+4. Start running the server on DUT
 ```bash
 $ python server.py
 ```
+
+5 Open `localhost:4443` on your browser
