@@ -30,6 +30,8 @@ $ vim /etc/chrome_dev.conf
 $ restart ui
 ```
 
+3. Log in to your account
+
 # Create CA Certificate to enable HTTPS
 
 Note: The below tutorial is copied from [here](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/telemetry_extension/README.md#setup-a-secure-connection-on-localhost)
