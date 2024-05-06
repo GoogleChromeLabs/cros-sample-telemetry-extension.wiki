@@ -60,5 +60,9 @@ $ cd diagnostics-app
 
 ```bash
 $ npm ci
+```
+
+3. Serve the app locally with fake data:
+```bash
 $ npm run start
 ```
