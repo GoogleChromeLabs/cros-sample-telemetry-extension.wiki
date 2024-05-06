@@ -16,7 +16,7 @@ $ vim public/manifest.json
 
 {
   "name": "Chrome OS Diagnostics Companion Extension",
-  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuyCxGIU0wFFseHCQGv1Me0X0QEz7xbMASwdwBis6eVIy85GufS6n0WdQKLjVIMKK/qupvokhUuaSU5+bN0wbkEriA8wo+APFm0Be4BH/4Xn3bFomLyZNSQsVo9d1uHkWLLlbd6XZLhoXyK4WeZdxQfr3r//gLtkGgUN1EP+Vpjny6tFJeqMtu8Jy+jQowogkTn2uiKrITFh1l44WoFCU32Brf2iUTifOnOmyvgzkgswm7Bg5XSs+sQuOH/00qT17mGGqitNMsUrAH/9Oc+qUzqAr3JNwyJ0y+Klq+1avpvQV+VP5sapGYjQJSeOszPm/Dpjv9AQu2x6anTdA0QRWWwIDAQAB",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt2CwI94nqAQzLTBHSIwtkMlkoRyhu27rmkDsBneMprscOzl4524Y0bEA+0RSjNZB+kZgP6M8QAZQJHCpAzULXa49MooDDIdzzmqQswswguAALm2FS7XP2N0p2UYQneQce4Wehq/C5Yr65mxasAgjXgDWlYBwV3mgiISDPXI/5WG94TM2Z3PDQePJ91msDAjN08jdBme3hAN976yH3Q44M7cP1r+OWRkZGwMA6TSQjeESEuBbkimaLgPIyzlJp2k6jwuorG5ujmbAGFiTQoSDFBFCjwPEtywUMLKcZjH4fD76pcIQIdkuuzRQCVyuImsGzm1cmGosJ/Z4iyb80c1ytwIDAQAB",
   "version": "1.9.0",
   "description": "The companion extension for the ChromeOS Diagnostics App.",
   "manifest_version": 3,
