@@ -4,7 +4,7 @@
 2. Put the device must be in developer mode, follow instructions [here](https://chromium.googlesource.com/chromiumos/docs/+/master/developer_mode.md)
 3. The device must be logged in to any account
 
-# Set up Environment
+# Set up Environment on DUT
 
 1. In your DUT, Append these line to the file `/etc/chrome_dev.conf`:
 
@@ -32,7 +32,7 @@ $ restart ui
 
 3. Log in to your account
 
-# Create CA Certificate to enable HTTPS
+# Create CA Certificate to enable HTTPS on DUT
 
 Note: The below tutorial is copied from [here](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/telemetry_extension/README.md#setup-a-secure-connection-on-localhost)
 
@@ -64,7 +64,7 @@ $ openssl rsa -in localhost.key -out localhost.decrypted.key
 
 You will get `CA.key`, `CA.pem`, `CA.srl`, `localhost.crt`, `localhost.csr`, `localhost.decrypted.key`, `localhost.ext` and `localhost.key` in `/home/chronos/user/Downloads/MyFiles/ca` after running the above commands.
 
-2. Install CA Certificate in Chrome OS
+2. Install CA Certificate in ChromeOS
 
     a. Open `chrome://settings` on your DUT browser
 
@@ -74,7 +74,7 @@ You will get `CA.key`, `CA.pem`, `CA.srl`, `localhost.crt`, `localhost.csr`, `lo
 
 # Build and Install the Extension
 
-1. Enter the `diagnostics-extension` subdirectory:
+1. Enter the `diagnostics-extension` subdirectory in [cros-sample-telemetry-extension](https://github.com/GoogleChromeLabs/cros-sample-telemetry-extension) repo:
 ```bash
 cd diagnostics-extension
 ```
@@ -98,10 +98,10 @@ $ vim public/manifest.json
     "192": "images/favicon-192x192.png"
   },
   "permissions": [
-    "os.telemetry",
     "os.attached_device_info",
     "os.diagnostics",
     "os.events",
+    "os.telemetry",
     "os.telemetry.serial_number",
     "os.telemetry.network_info"
   ],
@@ -118,50 +118,57 @@ $ vim public/manifest.json
 
 3. Build the extension files:
 ```bash
-$ npm ci
-$ npm run build
+$ npm ci && npm run build
 ```
 
 4. Deploy the extension build files to DUT
 ```bash
-$ scp -r diagnostics-extension/build $DUT:/home/chronos/user/Downloads
-# Make sure the file is visible
-$ ssh $DUT chmod -R 777 /home/chronos/user/Downloads
+$ export DUT="Your-DUT-hostname"
+$ scp -r build $DUT:/home/chronos/user/MyFiles/Downloads
+$ ssh $DUT chmod -R 777 /home/chronos/user/MyFiles/Downloads  # Make sure the file is visible
 ```
 
 5. Install the unpacked extension
 
-    a. Open chrome://extensions page
+    a. Open `chrome://extensions` page
 
-    b. Open developer mode on top right
+    b. Toggle on developer mode on top right
 
-    c. Click “Load Unpacked”
+    c. Click `Load Unpacked`
 
-    d. Select build folder from Downloads
+    d. Select `build` folder from `Downloads` and click `Open`
 
 You should now see an extension named `Chrome OS Diagnostics Companion Extension` in your `chrome://extensions` page with extension ID of `gogonhoemckpdpadfnjnpgbjpbjnodgc`
 
 # Build, Install and Serve the app
 
-1. Build app by running the following commands:
+1. Enter the `diagnostics-app` subdirectory in [cros-sample-telemetry-extension](https://github.com/GoogleChromeLabs/cros-sample-telemetry-extension) repo:
 ```bash
-$ cd diagnostics-app
-$ npm ci
-$ npm run build_pwa
+cd diagnostics-app
 ```
-You should see the folder `diagnostics-app/dist/diagnostics-app`, which contains all the resources to be served in your web app.
 
+1. Build app by running the following commands:
+
+```bash
+$ npm ci && npm run build_pwa
+```
+
+You should see the folder `dist/diagnostics-app`, which contains all the resources to be served in your web app.
+```
+$ ls dist
+diagnostics-app  iwa  out-tsc
+```
 
 2. Deploy the app files to DUT
 ```bash
-$ scp -r diagnostics-app/dist/diagnostics-app  $DUT:/home/chronos/user/Downloads
-# Make sure the file is visible
-$ ssh $DUT chmod -R 777 /home/chronos/user/Downloads
+$ export DUT="Your-DUT-hostname"
+$ scp -r dist/diagnostics-app $DUT:/home/chronos/user/MyFiles/Downloads
+$ ssh $DUT chmod -R 777 /home/chronos/user/MyFiles/Downloads  # Make sure the file is visible
 ```
 
 3. Create the python script for serving HTTPS
 ```
-$ cd /home/chronos/user/Downloads
+$ cd /home/chronos/user/MyFiles/Downloads
 $ cat > server.py << EOF
 import http.server
 import ssl
@@ -170,8 +177,8 @@ import os
 # Configuration (Update if needed)
 HOST_NAME = 'localhost'
 PORT_NUMBER = 4443
-WEB_DIRECTORY = '/home/chronos/user/Downloads/diagnostics-app'
-CA_DIRECTORY = '/home/chronos/user/Downloads/ca'
+WEB_DIRECTORY = '/home/chronos/user/MyFiles/Downloads/diagnostics-app'
+CA_DIRECTORY = '/home/chronos/user/MyFiles/Downloads/ca'
 
 # Change to the directory containing your certificates
 os.chdir(CA_DIRECTORY)
