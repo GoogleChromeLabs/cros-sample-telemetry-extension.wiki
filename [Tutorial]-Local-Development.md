@@ -5,7 +5,7 @@
 
 # Build and Install the Extension
 
-1. Enter the `diagnostics-extension` subdirectory in [cros-sample-telemetry-extension](https://github.com/GoogleChromeLabs/cros-sample-telemetry-extension) repo:
+1. Enter the `diagnostics-extension` subdirectory:
 ```bash
 $ cd diagnostics-extension
 ```
@@ -53,7 +53,7 @@ You should now see an extension named `Chrome OS Diagnostics Companion Extension
 
 # Build, Install and Serve the App
 
-1. Enter the `diagnostics-app` subdirectory in [cros-sample-telemetry-extension](https://github.com/GoogleChromeLabs/cros-sample-telemetry-extension) repo:
+1. Enter the `diagnostics-app` subdirectory:
 ```bash
 $ cd diagnostics-app
 ```
