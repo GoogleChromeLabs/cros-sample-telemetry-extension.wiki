@@ -43,7 +43,7 @@ Note: The below tutorial is copied from [here](https://chromium.googlesource.com
     b. You can use default values for all fields when running `openssl req` and `openssl x509`
 
 ```bash
-$ mkdir /home/chronos/user/Downloads/MyFiles/ca && cd $_
+$ mkdir /home/chronos/user/MyFiles/Downloads/ca && cd $_
 $ openssl genrsa -out CA.key -des3 2048
 $ openssl req -x509 -sha256 -new -nodes -days 3650 -key CA.key -out CA.pem
 $ cat > localhost.ext << EOF
@@ -62,7 +62,7 @@ $ openssl x509 -req -in localhost.csr -CA CA.pem -CAkey CA.key -CAcreateserial -
 $ openssl rsa -in localhost.key -out localhost.decrypted.key
 ```
 
-You will get `CA.key`, `CA.pem`, `CA.srl`, `localhost.crt`, `localhost.csr`, `localhost.decrypted.key`, `localhost.ext` and `localhost.key` in `/home/chronos/user/Downloads/MyFiles/ca` after running the above commands.
+You will get `CA.key`, `CA.pem`, `CA.srl`, `localhost.crt`, `localhost.csr`, `localhost.decrypted.key`, `localhost.ext` and `localhost.key` in `/home/chronos/user/MyFiles/Downloads/ca` after running the above commands.
 
 2. Install CA Certificate in ChromeOS
 
