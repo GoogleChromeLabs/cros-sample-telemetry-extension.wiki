@@ -6,7 +6,7 @@
 
 # Set up Environment on DUT
 
-1. Append these line to the file `/etc/chrome_dev.conf` in your DUT:
+1. Append these line to the file `/etc/chrome_dev.conf` on your DUT:
 
 ```bash
 $ vim /etc/chrome_dev.conf
