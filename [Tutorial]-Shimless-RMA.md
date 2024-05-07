@@ -5,7 +5,7 @@
 
 # Set up Shimless RMA Mode
 
-1. Run the following script on DUT to enter RMA Mode
+1. Run the following script on your DUT to enter RMA Mode
 ```bash
 $ mkdir -p /mnt/stateful_partition/unencrypted/rma-data
 $ touch /mnt/stateful_partition/unencrypted/rma-data/state
@@ -14,7 +14,7 @@ $ mkdir -p /var/lib/rmad/.test
 $ start rmad # or restart rmad if rmad is already started
 ```
 
-# Set up 3p Diagnostics environment on DUT
+# Set up 3p Diagnostics environment on your DUT
 
 1. Enable OS flags by appending to the file `/etc/chrome_dev.conf` on DUT:
 
