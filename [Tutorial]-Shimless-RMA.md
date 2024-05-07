@@ -3,9 +3,9 @@
 1. Clone the repo here: https://github.com/GoogleChromeLabs/cros-sample-telemetry-extension
 2. Put the device must be in developer mode, follow instructions [here](https://chromium.googlesource.com/chromiumos/docs/+/master/developer_mode.md)
 
-# Set up Shimless RMA Mode on DUT
+# Set up Shimless RMA Mode
 
-1. Run the following script to enter RMA Mode
+1. Run the following script on DUT to enter RMA Mode
 ```bash
 $ mkdir -p /mnt/stateful_partition/unencrypted/rma-data
 $ touch /mnt/stateful_partition/unencrypted/rma-data/state
@@ -16,7 +16,7 @@ $ start rmad # or restart rmad if rmad is already started
 
 # Set up 3p Diagnostics environment on DUT
 
-1. Enable OS flags by appending to the file `/etc/chrome_dev.conf`:
+1. Enable OS flags by appending to the file `/etc/chrome_dev.conf` on DUT:
 
 ```bash
 $ vim /etc/chrome_dev.conf
