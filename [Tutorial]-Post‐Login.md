@@ -100,6 +100,7 @@ $ vim public/manifest.json
   "permissions": [
     "os.attached_device_info",
     "os.diagnostics",
+    "os.diagnostics.network_info_mlab",
     "os.events",
     "os.telemetry",
     "os.telemetry.serial_number",
