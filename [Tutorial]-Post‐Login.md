@@ -118,7 +118,8 @@ $ vim public/manifest.json
 
 3. Build the extension files:
 ```bash
-$ npm ci && npm run build
+$ npm ci
+$ npm run build
 ```
 
 4. Deploy the extension build files to DUT
@@ -150,7 +151,8 @@ $ cd diagnostics-app
 2. Build app by running the following commands:
 
 ```bash
-$ npm ci && npm run build_pwa
+$ npm ci
+$ npm run build_pwa
 ```
 
 You should see the folder `dist/diagnostics-app`, which contains all the resources to be served in your web app
