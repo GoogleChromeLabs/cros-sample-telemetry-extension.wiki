@@ -66,6 +66,7 @@ You will get the following files under `/home/chronos/user/MyFiles/Downloads/ca`
 
 ```
 $ ls /home/chronos/user/MyFiles/Downloads/ca
+
 CA.key  CA.pem  CA.srl  localhost.crt  localhost.csr  localhost.decrypted.key  localhost.ext  localhost.key
 ```
 
