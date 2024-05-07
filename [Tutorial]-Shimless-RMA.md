@@ -3,7 +3,7 @@
 1. Clone the repo here: https://github.com/GoogleChromeLabs/cros-sample-telemetry-extension
 2. Put the device must be in developer mode, follow instructions [here](https://chromium.googlesource.com/chromiumos/docs/+/master/developer_mode.md)
 
-# Set up Shimless RMA Mode
+# Set up Shimless RMA Mode on DUT
 
 1. Run the following script to enter RMA Mode
 ```bash
@@ -14,7 +14,7 @@ $ mkdir -p /var/lib/rmad/.test
 $ start rmad # or restart rmad if rmad is already started
 ```
 
-# Set up 3p Diagnostics environment
+# Set up 3p Diagnostics environment on DUT
 
 1. Enable OS flags by appending to the file `/etc/chrome_dev.conf`:
 
@@ -39,9 +39,8 @@ $ vim /etc/chrome_dev.conf
 ```bash
 $ cp -r /run/chromeos-config/v1 /run/chromeos-config/test
 $ printf %s 'Google' > /run/chromeos-config/test/branding/oem-name
-# Note: You must stop then restart cros_healthd here, running restart will not propogate the change.
-$ stop cros_healthd
-$ start cros_healthd 
+# Note: You must stop then restart cros_healthd here, running restart will not propagate the change.
+$ stop cros_healthd && start cros_healthd 
 ```
 
 # Build and Deploy the Extension
@@ -120,7 +119,7 @@ $ npm run build_iwa
 You should see the file `sample-iwa.swbn` at `cros-sample-telemetry-extension/diagnostics-app/dist/iwa`.
 
 
-2. Deploy the app files to DUT
+3. Deploy the app files to DUT
 ```bash
 $ export DUT="Your-DUT-hostname"
 $ scp cros-sample-telemetry-extension/diagnostics-app/dist/iwa/sample-iwa.swbn $DUT://mnt/stateful_partition/unencrypted/rma-data/diagnostics_app.swbn
