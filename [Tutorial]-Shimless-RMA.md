@@ -123,7 +123,7 @@ You should see the file `sample-iwa.swbn` at `cros-sample-telemetry-extension/di
 ```bash
 $ export DUT="Your-DUT-hostname"
 $ scp cros-sample-telemetry-extension/diagnostics-app/dist/iwa/sample-iwa.swbn $DUT://mnt/stateful_partition/unencrypted/rma-data/diagnostics_app.swbn
-$ chmod 777 /mnt/stateful_partition/unencrypted/rma-data/diagnostics_app.swbn
+$ ssh $DUT chmod 777 /mnt/stateful_partition/unencrypted/rma-data/diagnostics_app.swbn
 ```
 
 # Install and run the Diagnostics App
