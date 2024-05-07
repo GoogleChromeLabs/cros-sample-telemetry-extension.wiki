@@ -46,12 +46,12 @@ $ start cros_healthd
 
 # Build and Deploy the Extension
 
-1. Enter the `diagnostics-extension` subdirectory:
+1. Enter the `diagnostics-extension` subdirectory in [cros-sample-telemetry-extension](https://github.com/GoogleChromeLabs/cros-sample-telemetry-extension) repo:
 ```bash
 cd diagnostics-extension
 ```
 
-2. Modify `permission` and `externally_connectable` attribute of `public/manifest.json` to match the IWA ID. Alternatively, you can copy paste the below file content:
+2. Modify `permission` and `externally_connectable` attribute in `public/manifest.json` to match the IWA ID. Alternatively, you can copy paste the below file content:
 ```bash
 $ vim public/manifest.json
 
@@ -98,18 +98,22 @@ $ npm run build
 $ /usr/bin/google-chrome --pack-extension=./build --pack-extension-key=private_key.pem
 ```
 
-5. Deploy the extension fiile to the DUT:
+5. Deploy the extension files to the DUT:
 ```bash
+$ export DUT="Your-DUT-hostname"
 $ scp cros-sample-telemetry-extension/diagnostics-extension/build.crx $DUT://mnt/stateful_partition/unencrypted/rma-data/diagnostics_app.crx
-$ chmod 777 /mnt/stateful_partition/unencrypted/rma-data/diagnostics_app.crx
+$ ssh $DUT chmod 777 /mnt/stateful_partition/unencrypted/rma-data/diagnostics_app.crx  # Make sure the file is visible
 ```
 
 # Build and Deploy the App
 
-
-1. Build app by running the following commands:
+1. Enter the `diagnostics-app` subdirectory in [cros-sample-telemetry-extension](https://github.com/GoogleChromeLabs/cros-sample-telemetry-extension) repo:
 ```bash
 $ cd diagnostics-app
+```
+
+2. Build app by running the following commands:
+```bash
 $ npm ci
 $ npm run build_iwa
 ```
@@ -118,6 +122,7 @@ You should see the file `sample-iwa.swbn` at `cros-sample-telemetry-extension/di
 
 2. Deploy the app files to DUT
 ```bash
+$ export DUT="Your-DUT-hostname"
 $ scp cros-sample-telemetry-extension/diagnostics-app/dist/iwa/sample-iwa.swbn $DUT://mnt/stateful_partition/unencrypted/rma-data/diagnostics_app.swbn
 $ chmod 777 /mnt/stateful_partition/unencrypted/rma-data/diagnostics_app.swbn
 ```
