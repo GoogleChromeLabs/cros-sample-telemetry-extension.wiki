@@ -62,7 +62,12 @@ $ openssl x509 -req -in localhost.csr -CA CA.pem -CAkey CA.key -CAcreateserial -
 $ openssl rsa -in localhost.key -out localhost.decrypted.key
 ```
 
-You will get `CA.key`, `CA.pem`, `CA.srl`, `localhost.crt`, `localhost.csr`, `localhost.decrypted.key`, `localhost.ext` and `localhost.key` in `/home/chronos/user/MyFiles/Downloads/ca` after running the above commands.
+You will get the following files under `/home/chronos/user/MyFiles/Downloads/ca` after running the above commands.
+
+```
+$ ls /home/chronos/user/MyFiles/Downloads/ca
+CA.key  CA.pem  CA.srl  localhost.crt  localhost.csr  localhost.decrypted.key  localhost.ext  localhost.key
+```
 
 2. Install CA Certificate in ChromeOS
 
