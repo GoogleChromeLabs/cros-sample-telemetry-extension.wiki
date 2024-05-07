@@ -100,7 +100,7 @@ $ /usr/bin/google-chrome --pack-extension=./build --pack-extension-key=private_k
 5. Deploy the extension files to the DUT:
 ```bash
 $ export DUT="Your-DUT-hostname"
-$ scp cros-sample-telemetry-extension/diagnostics-extension/build.crx $DUT://mnt/stateful_partition/unencrypted/rma-data/diagnostics_app.crx
+$ scp build.crx $DUT://mnt/stateful_partition/unencrypted/rma-data/diagnostics_app.crx
 $ ssh $DUT chmod 777 /mnt/stateful_partition/unencrypted/rma-data/diagnostics_app.crx  # Make sure the file is visible
 ```
 
@@ -122,11 +122,11 @@ You should see the file `sample-iwa.swbn` at `cros-sample-telemetry-extension/di
 3. Deploy the app files to DUT
 ```bash
 $ export DUT="Your-DUT-hostname"
-$ scp cros-sample-telemetry-extension/diagnostics-app/dist/iwa/sample-iwa.swbn $DUT://mnt/stateful_partition/unencrypted/rma-data/diagnostics_app.swbn
-$ ssh $DUT chmod 777 /mnt/stateful_partition/unencrypted/rma-data/diagnostics_app.swbn
+$ scp dist/iwa/sample-iwa.swbn $DUT://mnt/stateful_partition/unencrypted/rma-data/diagnostics_app.swbn
+$ ssh $DUT chmod 777 /mnt/stateful_partition/unencrypted/rma-data/diagnostics_app.swbn  # Make sure the file is visible
 ```
 
-# Install and run the Diagnostics App
+# Install and run the Diagnostics App on your DUT
 
 1. Enter shimless RMA page by restarting UI:
 ```bash
