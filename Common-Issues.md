@@ -26,3 +26,8 @@ You should make sure the the origins in these three places are equivalent:
 For PWA, you should override 3. with the OS flag `--telemetry-extension-pwa-origin-override-for-testing=$ORIGIN`. Note that you must be using HTTPS set up with your allowlisted authority.
 
 For IWA, the app built by running `npm run build_iwa` should automatically be the correct origin.
+
+## Incorrect OEM Name
+
+In Shimless RMA mode, Reference app can only be opened and access if the OEM name is `Google`. Ensure that the OEM name is correct by running this command in command line:
+`cros-health-tool telem --category=system`  
