@@ -32,7 +32,7 @@ $ vim /etc/chrome_dev.conf
 # To edit this file rootfs write protection must be removed:
 # https://chromium.googlesource.com/chromiumos/docs/+/HEAD/developer_mode.md#disable-verity
 ################################################################################
---enable-features=IsolatedWebAppDevMode,ShimlessRMA3pDiagnosticsDevMode
+--enable-features=IsolatedWebAppDevMode,ShimlessRMA3pDiagnosticsDevMode,,ShimlessRMA3pDiagnosticsAllowPermissionPolicy
 ```
 
 2. Change `cros_healthd` init config to run using test chromeos-config by appending the `--test_cros_config` flag:
