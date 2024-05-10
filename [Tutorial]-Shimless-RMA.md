@@ -35,7 +35,16 @@ $ vim /etc/chrome_dev.conf
 --enable-features=IsolatedWebAppDevMode,ShimlessRMA3pDiagnosticsDevMode
 ```
 
-2. Override the device OEM to `Google`
+2. Change `cros_healthd` init config to run using test chromeos-config by appending the `--test_cros_config` flag:
+```bash
+$ vim /etc/init/cros_healthd.conf
+
+...
+# Run the daemon.
+exec /usr/bin/cros_healthd --test_cros_config
+```
+
+3. Override the device OEM to `Google`
 
 ```bash
 $ cp -r /run/chromeos-config/v1 /run/chromeos-config/test
