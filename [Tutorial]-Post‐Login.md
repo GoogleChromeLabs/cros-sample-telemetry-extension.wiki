@@ -236,7 +236,7 @@ $ python server.py
 6. Open `localhost:4443` on your browser and check the app
 
 
-# Build, Install and Serve the App - From your shell
+# Develop the app from your shell
 
 The approach here makes it much simpler to iteratively develop your app, as it takes advantage of the built-in hot reload development server for Angular.
 
