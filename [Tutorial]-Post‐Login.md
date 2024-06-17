@@ -236,9 +236,9 @@ $ python server.py
 6. Open `localhost:4443` on your browser and check the app
 
 
-# Develop the app from your shell
+# Develop the app from local shell
 
-The approach here makes it much simpler to iteratively develop your app, as it takes advantage of the built-in hot reload development server for Angular.
+Here we outline an approach to make it simpler and faster to develop your app. We take advantage of the built-in hot reload development server for Angular and use SSH reverse-proxy to access the frontend from the DUT.
 
 1. Use SCP to retrieve the SSL certificates created above
 ```
