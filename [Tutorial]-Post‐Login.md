@@ -5,11 +5,16 @@
 3. The device must be logged in to any account
 4. The device root file system must have write permission enabled (Run `/usr/share/vboot/bin/make_dev_ssd.sh --remove_rootfs_verification` on your DUT)
 
+Notation:
+(shell) - run in the shell of your linux machine
+(DUT) - run in the Chromebook DUT
+
 # Set up Environment on DUT
 
 1. Append these line to the file `/etc/chrome_dev.conf` on your DUT:
 
 ```bash
+(DUT) 
 $ vim /etc/chrome_dev.conf
 
 ...
@@ -28,6 +33,7 @@ $ vim /etc/chrome_dev.conf
 
 2. run `restart ui` for the change to take effect
 ```bash
+(DUT) 
 $ restart ui
 ```
 
@@ -44,6 +50,7 @@ Note: The below tutorial is copied from [here](https://chromium.googlesource.com
     b. You can use default values for all fields when running `openssl req` and `openssl x509`
 
 ```bash
+(DUT) 
 $ mkdir /home/chronos/user/MyFiles/Downloads/ca && cd $_
 $ openssl genrsa -out CA.key -des3 2048
 $ openssl req -x509 -sha256 -new -nodes -days 3650 -key CA.key -out CA.pem
@@ -66,6 +73,7 @@ $ openssl rsa -in localhost.key -out localhost.decrypted.key
 You will get the following files under `/home/chronos/user/MyFiles/Downloads/ca` after running the above commands.
 
 ```
+(DUT) 
 $ ls /home/chronos/user/MyFiles/Downloads/ca
 
 CA.key  CA.pem  CA.srl  localhost.crt  localhost.csr  localhost.decrypted.key  localhost.ext  localhost.key
@@ -83,11 +91,13 @@ CA.key  CA.pem  CA.srl  localhost.crt  localhost.csr  localhost.decrypted.key  l
 
 1. Enter the `diagnostics-extension` subdirectory in [cros-sample-telemetry-extension](https://github.com/GoogleChromeLabs/cros-sample-telemetry-extension) repo:
 ```bash
+(shell)
 $ cd diagnostics-extension
 ```
 
 2. Modify `permission` and `externally_connectable` attribute in `public/manifest.json` to match the PWA URL. Alternatively, you can copy paste the below file content:
 ```bash
+(shell)
 $ vim public/manifest.json
 
 {
@@ -126,12 +136,14 @@ $ vim public/manifest.json
 
 3. Build the extension files:
 ```bash
+(shell)
 $ npm ci
 $ npm run build
 ```
 
 4. Deploy the extension build files to DUT
 ```bash
+(shell)
 $ export DUT="Your-DUT-hostname"
 $ scp -r build $DUT:/home/chronos/user/MyFiles/Downloads
 $ ssh $DUT chmod -R 777 /home/chronos/user/MyFiles/Downloads  # Make sure the file is visible
@@ -153,24 +165,28 @@ You should now see an extension named `Chrome OS Diagnostics Companion Extension
 
 1. Enter the `diagnostics-app` subdirectory in [cros-sample-telemetry-extension](https://github.com/GoogleChromeLabs/cros-sample-telemetry-extension) repo:
 ```bash
+(shell)
 $ cd diagnostics-app
 ```
 
 2. Build app by running the following commands:
 
 ```bash
+(shell)
 $ npm ci
 $ npm run build_pwa
 ```
 
 You should see the folder `dist/diagnostics-app`, which contains all the resources to be served in your web app
 ```
+(shell)
 $ ls dist
 diagnostics-app  iwa  out-tsc
 ```
 
 3. Deploy the app files to DUT
 ```bash
+(shell)
 $ export DUT="Your-DUT-hostname"
 $ scp -r dist/diagnostics-app $DUT:/home/chronos/user/MyFiles/Downloads
 $ ssh $DUT chmod -R 777 /home/chronos/user/MyFiles/Downloads  # Make sure the file is visible
@@ -178,6 +194,7 @@ $ ssh $DUT chmod -R 777 /home/chronos/user/MyFiles/Downloads  # Make sure the fi
 
 4. Create the python script for serving HTTPS
 ```
+(DUT)
 $ cd /home/chronos/user/MyFiles/Downloads
 $ cat > server.py << EOF
 import http.server
@@ -212,7 +229,33 @@ EOF
 
 5. Start running the server on DUT
 ```bash
+(DUT)
 $ python server.py
 ```
 
 6. Open `localhost:4443` on your browser and check the app
+
+
+# Build, Install and Serve the App - From your shell
+
+The approach here makes it much simpler to iteratively develop your app, as it takes advantage of the built-in hot reload development server for Angular.
+
+1. Use SCP to retrieve the SSL certificates created above
+```
+(shell) 
+# scp -r $DUT_IP:/home/chronos/user/MyFiles/Downloads/ca /tmp/ca
+```
+
+2. Run ng serve with the correct SSL certificates
+```
+(shell) 
+# cd diagnostics-app
+# ng serve --ssl true --ssl-key /tmp/ca/localhost.decrypted.key --ssl-cert /tmp/ca/localhost.crt
+```
+
+3. Use SSH reverse-tunneling to forward SSH server
+```
+(shell) # ssh -R 4443:localhost:4200 DUT_IP
+```
+
+4. Open `localhost:4443` on your DUT browser and check the app works correctly
