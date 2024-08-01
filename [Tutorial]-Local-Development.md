@@ -34,10 +34,10 @@ $ vim public/manifest.json
 }
 ```
 
-3. Build the extension files:
+3. Build the extension files with the dev config:
 ```bash
 $ npm ci
-$ npm run build
+$ npm run dev
 ```
 
 4. Install the unpacked extension
