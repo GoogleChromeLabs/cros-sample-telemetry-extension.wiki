@@ -57,13 +57,24 @@ You should now see an extension named `Chrome OS Diagnostics Companion Extension
 $ cd diagnostics-app
 ```
 
-2. Build app by running the following commands:
+2. Update the environment to using the development extension ID (`gogonhoemckpdpadfnjnpgbjpbjnodgc`):
+```bash
+$ vim src/environments/environment.ts
+
+export const environment = {
+  production: false,
+  extensionId: 'gogonhoemckpdpadfnjnpgbjpbjnodgc',
+  serviceWorker: false,
+};
+```
+
+3. Build app by running the following commands:
 
 ```bash
 $ npm ci
 ```
 
-3. Serve the app locally with fake data:
+4. Serve the app locally with fake data:
 ```bash
 $ npm run start
 ```
