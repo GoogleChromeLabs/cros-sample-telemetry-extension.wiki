@@ -10,9 +10,9 @@
 $ cd diagnostics-extension
 ```
 
-2. Replace `public/manifest.json` with the below file content:
+2. Replace `public/manifest.dev.json` with the below file content:
 ```bash
-$ vim public/manifest.json
+$ vim public/manifest.dev.json
 
 {
   "name": "Chrome OS Diagnostics Companion Extension",
