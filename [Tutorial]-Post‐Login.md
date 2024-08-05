@@ -64,7 +64,7 @@ subjectAltName = @alt_names
 DNS.1 = localhost
 IP.1 = 127.0.0.1
 EOF
-$ ​​openssl genrsa -out localhost.key -des3 2048
+$ openssl genrsa -out localhost.key -des3 2048
 $ openssl req -new -key localhost.key -out localhost.csr
 $ openssl x509 -req -in localhost.csr -CA CA.pem -CAkey CA.key -CAcreateserial -days 3650 -sha256 -extfile localhost.ext -out localhost.crt
 $ openssl rsa -in localhost.key -out localhost.decrypted.key
