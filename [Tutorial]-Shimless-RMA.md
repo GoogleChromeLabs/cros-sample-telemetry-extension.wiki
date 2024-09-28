@@ -1,4 +1,4 @@
-# Run IWA via USB installation
+# Run IWA via USB drive
 
 ## Prerequisites
 
