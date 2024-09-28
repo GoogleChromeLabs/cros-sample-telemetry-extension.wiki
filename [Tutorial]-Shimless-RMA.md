@@ -1,10 +1,32 @@
-# Prerequisites
+# Run IWA via USB installation
+
+## Prerequisites
+
+1. IWA ID [1] must be included in the allowlist in Chrome.
+2. A USB drive in Ext4 or FAT format.
+3. Singed IWA bundle (`.swbn`) and the Chrome extension (`.crx`).
+
+[1] Follow "Build and Deploy the App" below to get IWA ID.
+
+## Steps
+
+1. Copy your Singed IWA bundle and the Chrome extension to root of the USB drive, and rename to `diagnostics_app.swbn` and `diagnostics_app.crx`.
+2. Initiate Shimless RMA flow and plug in the USB drive.
+3. Press `alt + shift + D`. You should see a popup asking for installing the app and granting permissions.
+
+
+***
+
+
+# Development 
+
+## Prerequisites
 
 1. Clone the repo here: https://github.com/GoogleChromeLabs/cros-sample-telemetry-extension
 2. Put the device must be in developer mode, follow instructions [here](https://chromium.googlesource.com/chromiumos/docs/+/master/developer_mode.md)
 3. The device root file system must have write permission enabled (Run `/usr/share/vboot/bin/make_dev_ssd.sh --remove_rootfs_verification` on your DUT)
 
-# Set up Shimless RMA Mode
+## Set up Shimless RMA Mode
 
 1. Run the following script on your DUT to enter RMA Mode
 ```bash
@@ -15,7 +37,7 @@ $ mkdir -p /var/lib/rmad/.test
 $ start rmad # or restart rmad if rmad is already started
 ```
 
-# Set up 3p Diagnostics environment on your DUT
+## Set up 3p Diagnostics environment on your DUT
 
 1. Enable OS flags by appending to the file `/etc/chrome_dev.conf` on DUT:
 
@@ -53,7 +75,7 @@ $ printf %s 'Google' > /run/chromeos-config/test/branding/oem-name
 $ stop cros_healthd && start cros_healthd 
 ```
 
-# Build and Deploy the Extension
+## Build and Deploy the Extension
 
 1. Enter the `diagnostics-extension` subdirectory in [cros-sample-telemetry-extension](https://github.com/GoogleChromeLabs/cros-sample-telemetry-extension) repo:
 ```bash
@@ -114,7 +136,7 @@ $ scp build.crx $DUT://mnt/stateful_partition/unencrypted/rma-data/diagnostics_a
 $ ssh $DUT chmod 777 /mnt/stateful_partition/unencrypted/rma-data/diagnostics_app.crx  # Make sure the file is visible
 ```
 
-# Build and Deploy the App
+## Build and Deploy the App
 
 1. Enter the `diagnostics-app` subdirectory in [cros-sample-telemetry-extension](https://github.com/GoogleChromeLabs/cros-sample-telemetry-extension) repo:
 ```bash
@@ -126,7 +148,9 @@ $ cd diagnostics-app
 $ npm ci
 $ npm run build_iwa
 ```
-You should see the file `sample-iwa.swbn` at `cros-sample-telemetry-extension/diagnostics-app/dist/iwa`.
+The last line of output is the IWA ID. If you used our private key, it should be `pt2jysa7yu326m2cbu5mce4rrajvguagronrsqwn5dhbaris6eaaaaic`. Please make sure you replace the key with yours.
+
+In addition, you should see the file `sample-iwa.swbn` at `cros-sample-telemetry-extension/diagnostics-app/dist/iwa`. 
 
 
 3. Deploy the app files to DUT
@@ -136,7 +160,7 @@ $ scp dist/iwa/sample-iwa.swbn $DUT://mnt/stateful_partition/unencrypted/rma-dat
 $ ssh $DUT chmod 777 /mnt/stateful_partition/unencrypted/rma-data/diagnostics_app.swbn  # Make sure the file is visible
 ```
 
-# Install and run the Diagnostics App on your DUT
+## Install and run the Diagnostics App on your DUT
 
 1. Enter shimless RMA page by restarting UI:
 ```bash
