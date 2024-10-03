@@ -7,7 +7,7 @@
 3. Signed IWA bundle (`.swbn`).
 4. Published Chrome extension package (`.crx`), downloaded from [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole/).
 
-[1] Follow "Build and Deploy the App" below to get IWA ID.
+[1] Follow "Build and Deploy the App" below to get IWA ID. It must **not** be ours (`pt2jysa7yu326m2cbu5mce4rrajvguagronrsqwn5dhbaris6eaaaaic`) if in normal mode.
 
 ## Steps
 
