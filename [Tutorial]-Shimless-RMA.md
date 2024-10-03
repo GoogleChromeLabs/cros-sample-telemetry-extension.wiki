@@ -1,5 +1,7 @@
 # Run IWA via USB drive
 
+This section contains the steps to run your IWA via USB drive in Shimless RMA in normal mode (i.e., not in developer mode or any feature flags enabled). 
+
 ## Prerequisites
 
 1. IWA ID [1] must be included in the allowlist in Chrome codebase.
@@ -20,6 +22,8 @@
 
 
 # IWA and Extension Development 
+
+This section contains the steps to build, deploy and run your IWA and its companion extension for Shimless RMA.
 
 ## Prerequisites
 
