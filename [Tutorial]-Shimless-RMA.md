@@ -24,7 +24,7 @@
 ## Prerequisites
 
 1. Clone the repo here: https://github.com/GoogleChromeLabs/cros-sample-telemetry-extension
-2. Put the device in developer mode by following the instructions [here](https://chromium.googlesource.com/chromiumos/docs/+/master/developer_mode.md)
+2. Put the device in developer mode by following the instructions [here](https://www.chromium.org/chromium-os/developer-library/guides/device/developer-mode/)
 3. The device root file system must have write permission enabled (Run `/usr/share/vboot/bin/make_dev_ssd.sh --remove_rootfs_verification` on your DUT)
 
 ## Enter Shimless RMA flow on your DUT
