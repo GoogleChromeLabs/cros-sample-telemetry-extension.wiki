@@ -167,9 +167,9 @@ $ scp build.crx $DUT://mnt/stateful_partition/unencrypted/rma-data/diagnostics_a
 $ ssh $DUT chmod 777 /mnt/stateful_partition/unencrypted/rma-data/diagnostics_app.crx  # Make sure the file is visible
 ```
 
-6. Publish to [Chrome Web Store](https://chromewebstore.google.com/)
+6. Publish to [Chrome Web Store](https://chromewebstore.google.com/) [Optional for development]
 
-This step is necessary before release. Unpublished extensions cannot be loaded in Shimless RMA. 
+This step is only necessary before release. Unpublished extensions cannot be loaded in Shimless RMA in normal mode.
 
 ## Install and run the Diagnostics App on your DUT
 
