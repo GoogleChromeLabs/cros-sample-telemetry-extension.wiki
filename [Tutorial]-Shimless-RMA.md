@@ -7,7 +7,7 @@
 3. Signed IWA bundle (`.swbn`).
 4. Published Chrome extension package (`.crx`), downloaded from [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole/).
 
-[1] Follow "Build and Deploy the App" below to get IWA ID. It must **not** be ours (`pt2jysa7yu326m2cbu5mce4rrajvguagronrsqwn5dhbaris6eaaaaic`) if not in developer mode.
+[1] Follow "Build and Deploy the App" below to get IWA ID. It must **not** be ours (`pt2jysa7yu326m2cbu5mce4rrajvguagronrsqwn5dhbaris6eaaaaic`) unless in developer mode and feature flags enabled as specified below.
 
 ## Steps
 
@@ -78,7 +78,7 @@ $ printf %s 'Google' > /run/chromeos-config/test/branding/oem-name
 $ stop cros_healthd && start cros_healthd 
 ```
 
-## Build and Deploy the App to your DUT
+## Build and Deploy the IWA to your DUT
 
 1. Enter the `diagnostics-app` subdirectory in [cros-sample-telemetry-extension](https://github.com/GoogleChromeLabs/cros-sample-telemetry-extension) repo:
 ```bash
