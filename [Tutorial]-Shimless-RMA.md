@@ -1,6 +1,6 @@
 # Run IWA via USB drive
 
-This section contains the steps to run your IWA via USB drive in Shimless RMA in normal mode (i.e., not in developer mode or any feature flags enabled). 
+This section contains the steps to run your IWA via USB drive in Shimless RMA **in normal mode** (i.e., not in developer mode or any feature flags enabled). 
 
 ## Prerequisites
 
@@ -9,7 +9,7 @@ This section contains the steps to run your IWA via USB drive in Shimless RMA in
 3. Signed IWA bundle (`.swbn`).
 4. Published Chrome extension package (`.crx`), downloaded from [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole/).
 
-[1] Follow "Build and Deploy the App" below to get IWA ID. It must **not** be ours (`pt2jysa7yu326m2cbu5mce4rrajvguagronrsqwn5dhbaris6eaaaaic`) unless in developer mode and feature flags enabled as specified below.
+[1] Follow "Build and Deploy the App" below to get IWA ID. It must **not** be ours (`pt2jysa7yu326m2cbu5mce4rrajvguagronrsqwn5dhbaris6eaaaaic`).
 
 ## Steps
 
