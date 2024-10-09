@@ -4,7 +4,7 @@ This section contains the steps to run your IWA via USB drive in Shimless RMA **
 
 ## Prerequisites
 
-1. IWA ID [1] must be included in the allowlist in Chrome codebase.
+1. IWA ID [1] and the companion extension ID must be included in the allowlist in Chrome codebase.
 2. An empty USB drive in Ext4 or FAT format.
 3. Signed IWA bundle (`.swbn`).
 4. Published Chrome extension package (`.crx`), downloaded from [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole/).
